@@ -1,0 +1,15 @@
+[app]
+title = Метеориск Саратов
+package.name = weathersaratov
+package.domain = org.example
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas
+requirements = python3,kivy,requests
+android.permissions = INTERNET
+android.api = 33
+android.minapi = 24
+orientation = portrait
+fullscreen = 0
+
+[buildozer]
+log_level = 2
