@@ -95,13 +95,15 @@ jobs:
           ls -la *.py 2>/dev/null | head -20 || true
 
       - name: Build APK with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
         id: buildozer
-        with:
-          command: buildozer -v android debug
-          workdir: .
-          buildozer_version: stable
-          image: kivy/buildozer@sha256:75a1ed9d378489eb281733ae61b1e144ce45443c12c6f424f5d847623e28fc68
+        run: |
+          sudo apt update
+          sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          pip3 install --user --upgrade buildozer Cython virtualenv
+          export PATH=$PATH:~/.local/bin/
+          export APP_ANDROID_ACCEPT_SDK_LICENSE=1
+          export BUILDOZER_WARN_ON_ROOT=0
+          buildozer -v android debug
 
       - name: Show APK outputs
         if: always()
