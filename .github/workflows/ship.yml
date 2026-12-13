@@ -101,6 +101,7 @@ jobs:
           command: buildozer -v android debug
           workdir: .
           buildozer_version: stable
+          image: kivy/buildozer@sha256:75a1ed9d378489eb281733ae61b1e144ce45443c12c6f424f5d847623e28fc68
 
       - name: Show APK outputs
         if: always()
