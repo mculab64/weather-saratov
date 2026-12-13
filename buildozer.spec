@@ -10,6 +10,7 @@ android.api = 33
 android.minapi = 24
 orientation = portrait
 fullscreen = 0
+version = 1.0
 
 [buildozer]
 log_level = 2
