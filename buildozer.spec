@@ -11,6 +11,8 @@ android.minapi = 24
 orientation = portrait
 fullscreen = 0
 version = 1.0
+android.build_tools_version = 35.0.0
+android.skip_update = True
 
 [buildozer]
 log_level = 2
