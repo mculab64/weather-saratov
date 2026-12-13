@@ -94,6 +94,9 @@ jobs:
           head -40 buildozer.spec
           ls -la *.py 2>/dev/null | head -20 || true
 
+      - name: Clean buildozer cache
+        run: rm -rf ~/.buildozer
+
       - name: Build APK with Buildozer
         id: buildozer
         run: |
